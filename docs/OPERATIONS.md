@@ -104,3 +104,9 @@
 - 初次检查发现部分嵌套 `outputs/` 文件未被规则排除，修正为 `**/outputs/*` 和 `!**/outputs/*.blend` 后重新核对。
 - 执行 `git add -- .gitignore AGENTS.md README.md docs projects scripts` 和 `git diff --cached --name-only`，确认暂存 35 个路径，其中 6 个为 `.blend`，无参考资料、图片、视频或其他生成产物。`git diff --cached --check` 发现 5 个既有 Python 脚本末尾空行（`sea.py`、`plumes.py`、`surf.py`、`watercolor.py`、`wildfield.py`）；本任务保留现有场景源码原样。未重建或渲染场景。
 - `git commit -m "Add scene source code and Blender project files"` 成功，本地提交为 `cfd16e8`。执行 `git push origin main` 时，自动审批因尚缺对具体 GitHub 远端地址的明确上传授权而拒绝。等待用户确认 `https://github.com/Muyang-Jiang/3D-scene-design.git` 后重试；尚未完成远端上传。
+
+### 2026-12-20 08:40 +01:00 · 上传完成
+
+- 用户明确授权将源码及 Blender 工程上传至 `Muyang-Jiang/3D-scene-design` 的 `main` 分支。重试前通过 `git ls-tree -r --name-only HEAD` 核对 35 个版本管理文件，其中 6 个为 Blender 工程，无图片、视频、`ref/` 内容或其他生成产物。
+- `git push origin main` 成功，将远端从 `f8b4ea2` 更新到 `20b1893`。GitHub 提示 `coast_aerial.blend`（91.08 MiB）超过 50 MiB 的建议大小，但接受上传。
+- `git ls-remote origin refs/heads/main` 返回 `20b189371f59dad868f2e95e5066e2aea37583b5`，与本地 `HEAD` 一致；随后 `git status --short --branch` 确认分支同步、工作树干净。
