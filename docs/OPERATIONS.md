@@ -103,3 +103,4 @@
 - 首次执行 `git ls-remote origin refs/heads/main` 时，此环境无法解析 `github.com`；通过获准的 Git 通道重试成功，确认远端 `main` 与本地初始提交 `f8b4ea2` 一致。
 - 初次检查发现部分嵌套 `outputs/` 文件未被规则排除，修正为 `**/outputs/*` 和 `!**/outputs/*.blend` 后重新核对。
 - 执行 `git add -- .gitignore AGENTS.md README.md docs projects scripts` 和 `git diff --cached --name-only`，确认暂存 35 个路径，其中 6 个为 `.blend`，无参考资料、图片、视频或其他生成产物。`git diff --cached --check` 发现 5 个既有 Python 脚本末尾空行（`sea.py`、`plumes.py`、`surf.py`、`watercolor.py`、`wildfield.py`）；本任务保留现有场景源码原样。未重建或渲染场景。
+- `git commit -m "Add scene source code and Blender project files"` 成功，本地提交为 `cfd16e8`。执行 `git push origin main` 时，自动审批因尚缺对具体 GitHub 远端地址的明确上传授权而拒绝。等待用户确认 `https://github.com/Muyang-Jiang/3D-scene-design.git` 后重试；尚未完成远端上传。
